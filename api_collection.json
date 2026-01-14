@@ -1,0 +1,464 @@
+{
+  "info": {
+    "name": "HR Resume Screening API Collection",
+    "description": "Complete API collection for the HR Resume Screening System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Root Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Get API information and available endpoints"
+      }
+    },
+    {
+      "name": "API Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/info",
+          "host": ["{{base_url}}"],
+          "path": ["info"]
+        },
+        "description": "Get detailed API information"
+      }
+    },
+    {
+      "name": "User Registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\",\n  \"full_name\": \"John Doe\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/register",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "register"]
+        },
+        "description": "Register a new user account"
+      }
+    },
+    {
+      "name": "User Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "login"]
+        },
+        "description": "Login with email and password"
+      }
+    },
+    {
+      "name": "Refresh Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"your_refresh_token_here\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/refresh",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "refresh"]
+        },
+        "description": "Refresh access token using refresh token"
+      }
+    },
+    {
+      "name": "Forgot Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/forgot-password",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "forgot-password"]
+        },
+        "description": "Request password reset"
+      }
+    },
+    {
+      "name": "Reset Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"reset_token\",\n  \"new_password\": \"newpassword123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/reset-password",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "reset-password"]
+        },
+        "description": "Reset password with token"
+      }
+    },
+    {
+      "name": "Get Current User",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/me",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "me"]
+        },
+        "description": "Get current user information"
+      }
+    },
+    {
+      "name": "Screen Resume (Text)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resume_text\": \"Resume content here...\",\n  \"job_description\": \"Job description here...\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/hr/screen",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hr", "screen"]
+        },
+        "description": "Screen resume text against job description"
+      }
+    },
+    {
+      "name": "Screen Resume Authenticated (Text)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resume_text\": \"Resume content here...\",\n  \"job_description\": \"Job description here...\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/hr/screen/authenticated",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hr", "screen", "authenticated"]
+        },
+        "description": "Screen resume text for authenticated user"
+      }
+    },
+    {
+      "name": "Screen Resume PDF",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            },
+            {
+              "key": "job_description",
+              "value": "Job description here...",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/hr/screen/pdf",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hr", "screen", "pdf"]
+        },
+        "description": "Screen PDF resume file"
+      }
+    },
+    {
+      "name": "Screen Resume PDF Authenticated",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            },
+            {
+              "key": "job_description",
+              "value": "Job description here...",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/hr/screen/pdf/authenticated",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hr", "screen", "pdf", "authenticated"]
+        },
+        "description": "Screen PDF resume for authenticated user"
+      }
+    },
+    {
+      "name": "Screen Resume Mock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/hr/screen/mock",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hr", "screen", "mock"]
+        },
+        "description": "Screen mock resume for testing"
+      }
+    },
+    {
+      "name": "HR Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/hr/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hr", "health"]
+        },
+        "description": "Check HR service health"
+      }
+    },
+    {
+      "name": "Reset HR Service",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/hr/reset",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hr", "reset"]
+        },
+        "description": "Reset HR service state"
+      }
+    },
+    {
+      "name": "Test HR Endpoint",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/hr/test",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hr", "test"]
+        },
+        "description": "Test HR screening with default job description"
+      }
+    },
+    {
+      "name": "Get User History",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/history/my-history",
+          "host": ["{{base_url}}"],
+          "path": ["api", "history", "my-history"]
+        },
+        "description": "Get user's screening history"
+      }
+    },
+    {
+      "name": "Get Recent History",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/history/recent",
+          "host": ["{{base_url}}"],
+          "path": ["api", "history", "recent"]
+        },
+        "description": "Get recent screening history"
+      }
+    },
+    {
+      "name": "Get History Count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/history/count",
+          "host": ["{{base_url}}"],
+          "path": ["api", "history", "count"]
+        },
+        "description": "Get count of screening records"
+      }
+    },
+    {
+      "name": "Clear History",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/history/clear",
+          "host": ["{{base_url}}"],
+          "path": ["api", "history", "clear"]
+        },
+        "description": "Clear all screening history"
+      }
+    },
+    {
+      "name": "Delete History Record",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/history/{{record_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "history", "{{record_id}}"]
+        },
+        "description": "Delete specific history record"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "record_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# HR Resume Screening System - Dependencies
+
+# Web Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# Data Validation
+pydantic>=2.5.0
+
+# Environment Variables
+python-dotenv>=1.0.0
+
+# HTTP Client
+requests>=2.31.0
+httpx>=0.25.0
+
+# MongoDB
+pymongo>=4.6.0
+
+# PDF Processing
+PyPDF2>=3.0.0
+
+# Authentication
+python-jose[cryptography]>=3.3.0  # JWT tokens
+passlib[bcrypt]>=1.7.4  # Password hashing
+email-validator>=2.1.0  # Email validation
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.21.0
+
+# Type Checking (optional)
+mypy>=1.7.0
+types-requests>=2.31.0
+
+# Code Formatting (optional)
+black>=23.0.0
+isort>=5.12.0
+flake8>=6.1.0
+
+# Multi-Agent Framework
+langgraph>=0.0.40
+
